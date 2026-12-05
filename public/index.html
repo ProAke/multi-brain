@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="สมองเพชร — แมคกายเวอร์ ยอดAi คลังความรู้ต้นฉบับ: ใช้ AI เก่ง เร็ว ปลอดภัย สำหรับคนไทยและร้านค้า SME · 3D Knowledge Graph + MCP">
+<meta name="theme-color" content="#050a12">
+<title>สมองเพชร — แมคกายเวอร์ ยอดAi · Diamond Brain</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2288%22>💎</text></svg>">
+<style>
+:root{
+  --bg:#050a12; --panel:#0a1524; --panel2:#0d1d30; --line:#18304a; --line2:#24506e;
+  --text:#dbe7f3; --dim:#8aa7bd; --cyan:#7dd3fc; --cyan2:#38bdf8; --gold:#ffd97a; --green:#34d399; --rose:#fb7185;
+}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(1100px 700px at 75% -10%, #0f2c44 0%, transparent 55%),radial-gradient(900px 600px at -10% 40%, #131033 0%, transparent 50%), var(--bg);
+  color:var(--text); font-family:'Sarabun','Noto Sans Thai',system-ui,-apple-system,sans-serif; line-height:1.7; min-height:100vh}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(5,10,18,.72);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:#eaf6ff;letter-spacing:.5px}
+.logo .gem{font-size:22px;filter:drop-shadow(0 0 12px rgba(125,211,252,.6))}
+.nav-links{margin-left:auto;display:flex;gap:18px;font-size:14px;align-items:center}
+.nav-links a{color:var(--dim)}.nav-links a:hover{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:inherit;font-weight:800;border-radius:12px;padding:12px 20px;font-size:15px;background:linear-gradient(135deg,#8fd6ff,#4cc3ff 45%,#1f9be0);color:#04121f;transition:transform .15s, box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 32px rgba(76,195,255,.35)}
+.btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--line2)}
+/* hero */
+.hero{padding:56px 0 26px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+@media(max-width:980px){.hero{grid-template-columns:1fr}}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:2px;color:var(--gold);border:1px solid #3a2f12;background:#171203;border-radius:999px;padding:5px 14px;margin-bottom:18px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1.big{font-size:clamp(40px,6vw,64px);line-height:1.12;color:#f2fafc;font-weight:900;letter-spacing:-.5px}
+.grad{background:linear-gradient(120deg,#bfe9ff 0%,#7dd3fc 30%,#38bdf8 55%,#ffd97a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:16px 0 6px;font-size:18px;color:#b9d2e2}
+.sub b{color:#ffe9a8}
+.searchbar{display:flex;gap:10px;margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.searchbar input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-size:17px;padding:8px 10px;font-family:inherit}
+.searchbar input::placeholder{color:#4e6a80}
+.quickask{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;color:#a9c8de;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip:hover{border-color:var(--cyan2);color:var(--cyan)}
+.stats{display:flex;gap:22px;margin-top:24px;flex-wrap:wrap}
+.stat b{display:block;font-size:24px;color:#eaf6ff}.stat span{font-size:12px;color:var(--dim)}
+/* 3D stage */
+.stage{position:relative;background:linear-gradient(180deg,#0a1626,#060d18);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,.5), inset 0 1px 0 #16324a}
+.stage canvas{display:block;width:100%;height:420px}
+.stage .hud{position:absolute;left:14px;bottom:12px;font-size:11px;color:#5b82a0;letter-spacing:1px}
+.stage .hud b{color:#8fd6ff}
+.legend{display:flex;gap:10px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line);background:#070f1b}
+.lg{display:flex;align-items:center;gap:6px;font-size:11px;color:#9db8cc}
+.sw{width:10px;height:10px;border-radius:3px}
+/* sections */
+section{padding:34px 0}
+.sec-title{font-size:26px;color:#eaf6ff;font-weight:800;display:flex;align-items:center;gap:12px}
+.sec-title .n{font-size:12px;color:var(--gold);border:1px solid #3a2f12;border-radius:8px;padding:3px 8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+@media(max-width:980px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{font-size:17px;color:#cfeaff;margin-bottom:8px}
+.card p{font-size:13.5px;color:#9db8cc}
+.card .tag{display:inline-block;margin-top:10px;font-size:11px;color:var(--cyan);border:1px solid var(--line2);border-radius:999px;padding:2px 10px}
+/* results */
+#results{margin-top:14px;display:none}
+.hit{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;color:var(--text)}
+.hit:hover{border-color:var(--cyan2)}
+.hit b{color:#eaf6ff}.hit .snip{font-size:13px;color:#8aa7bd;margin-top:4px}.hit .score{float:right;font-size:11px;color:#3f5b72}
+/* mcp */
+.codebox{background:#03060c;border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto;font-size:12.5px;color:#a8e6c5;margin-top:14px;position:relative}
+.copybtn{position:absolute;top:10px;right:10px;font-size:11px;color:var(--cyan);background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:4px 10px;cursor:pointer}
+/* footer */
+footer{border-top:1px solid var(--line);padding:26px 0 60px;color:#6f8ea6;font-size:12.5px}
+footer b{color:#9db8cc}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.kre{color:#3f5b72}
+</style>
+</head>
+<body>
+
+<nav><div class="nav-in">
+  <div class="logo"><span class="gem">💎</span> สมองเพชร</div>
+  <div class="nav-links">
+    <a href="/hub">📚 ศูนย์คลังสมอง</a>
+    <a href="/n">คลังโน้ต</a>
+    <a href="#ask">ถามสมอง</a>
+    <a href="#mcp">สำหรับ AI / MCP</a>
+    <a href="#brains">เครือข่ายสมอง</a>
+  </div>
+</div></nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero" id="ask">
+    <div>
+      <span class="kicker"><span class="dot"></span> ONLINE · คลังต้นฉบับ อัปเดตทุกวัน</span>
+      <h1 class="big"><span class="grad">สมองเพชร</span><br>แมคกายเวอร์ ยอดAi</h1>
+      <p class="sub">คลังความรู้ต้นฉบับสำหรับใช้ AI ให้<b>เก่ง เร็ว ปลอดภัย</b> — เขียนใหม่ทั้งเล่มโดยทีมสมองเพชร ผสาน <b>หลักคิดแมคกายเวอร์</b> (แก้ปัญหาด้วยสิ่งที่มี) กับ <b>เทคนิค AI ระดับมืออาชีพ</b> สำหรับคนทำงานและร้านค้า SME ไทย</p>
+
+      <form class="searchbar" id="searchForm">
+        <input id="q" type="text" placeholder="ถามสมองเพชร เช่น “prompt ไม่เก่งทำไง”, “ai ปลอดภัยไหม”…" autocomplete="off" autofocus>
+        <button class="btn" type="submit">ถามเลย</button>
+      </form>
+      <div class="quickask" id="quickAsk"></div>
+      <div id="results"></div>
+
+      <div class="stats" id="statsBar">
+        <div class="stat"><b id="stNotes">–</b><span>โน้ตความรู้</span></div>
+        <div class="stat"><b id="stEdges">–</b><span>ไซแนปส์เชื่อมโยง</span></div>
+        <div class="stat"><b id="stLobes">–</b><span>กลีบสมอง</span></div>
+        <div class="stat"><b>8</b><span>เครื่องมือ MCP</span></div>
+      </div>
+    </div>
+
+    <div class="stage" aria-label="แผนภาพสมอง 3 มิติ">
+      <canvas id="brainCanvas"></canvas>
+      <div class="hud"><b>DIAMOND BRAIN</b> · 3D KNOWLEDGE GRAPH · ลากเพื่อหมุน</div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <section>
+    <div class="sec-title"><span class="n">01</span> ทำไมต้อง "สมองเพชร"</div>
+    <div class="grid3">
+      <div class="card"><h3>💎 ต้นฉบับ 100%</h3><p>เนื้อหาทุกโน้ตเขียนขึ้นใหม่สำหรับคลังนี้ ไม่ใช่สำเนาจากคลังอื่น — อ่านรู้เรื่อง ใช้ได้จริง ไม่มีศัพท์โค้ดปนภาษาคน</p><span class="tag">ORIGINAL CONTENT</span></div>
+      <div class="card"><h3>🧠 โครงสร้างสมอง 3D</h3><p>โน้ตเชื่อมกันด้วยไซแนปส์ (synapses) แบบกราฟความรู้ ค้นเจอแม่นกว่าการค้นหาแบบแบน — ยิ่งใช้ ยิ่งลึก</p><span class="tag">3D KNOWLEDGE GRAPH</span></div>
+      <div class="card"><h3>🔌 เสียบใช้กับ AI ของคุณ</h3><p>เปิด MCP endpoint ให้ AI client (แชท/IDE/agent) เรียกใช้คลังนี้ได้ทันที — คำตอบมาจากแหล่งที่ตรวจสอบได้</p><span class="tag">MCP READY</span></div>
+    </div>
+  </section>
+
+  <!-- MULTI-BRAIN -->
+  <section id="brains">
+    <div class="sec-title"><span class="n">02</span> เครือข่ายสมอง (Multi-Brain)</div>
+    <p style="color:var(--dim);margin-top:8px">โครงสร้างพร้อมรองรับสมองใหม่อีกเรื่อยๆ — เพิ่มโฟลเดอร์ <code>brains/&lt;id&gt;/</code> แล้วรีสตาร์ท สมองใหม่ก็ออนไลน์ทันที</p>
+    <div class="grid3" id="brainCards"></div>
+  </section>
+
+  <!-- MCP -->
+  <section id="mcp">
+    <div class="sec-title"><span class="n">03</span> สำหรับนักพัฒนา / AI Agent — MCP</div>
+    <div class="codebox"><button class="copybtn" id="copyMcp">คัดลอก</button><pre id="mcpCurl">curl -sS https://mb.uarea.in/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"quick_answer","arguments":{"question":"prompt ไม่เก่งทำไง"}}}'</pre></div>
+    <p style="margin-top:12px;color:var(--dim);font-size:13px">Tools ทั้งหมด: quick_answer · search_brain · ask_brain (รองรับ <code>live:true</code> ถามสมอง BC แบบ real-time) · read_note · list_notes · whats_new · traverse_brain · brain_stats — เอกสารเต็ม: <a href="/n/dev/mcp-tools">/n/dev/mcp-tools</a> · โน้ตทุกใบดึงไปใช้ได้เป็น JSON / Markdown / หน้าเว็บ</p>
+  </section>
+
+</div>
+
+<footer><div class="wrap foot-grid">
+  <div>
+    <b>💎 สมองเพชร — แมคกายเวอร์ ยอดAi</b><br>
+    คลังความรู้ต้นฉบับ · สถาปัตยกรรม Brain Core ออกแบบตามแนวคิดจาก <b>BC Ai Account (ลุงจืด) — brain.bcsmethai.com</b><br>
+    โหมด <code>live</code> เชื่อมสมอง BC แบบ real-time ในฐานะ MCP client พร้อมเครดิตทุกครั้ง — สมองนี้ <u>ไม่ได้คัดลอก</u>คลังความรู้ของผู้ใดมาเก็บ
+  </div>
+  <div class="kre">© 2026 Diamond Brain Project<br>ทุกโน้ตมีแหล่งอ้างอิงในหน้าโน้ต<br><a href="/n">ดูโน้ตทั้งหมด</a> · <a href="/api/health">health</a></div>
+</div></footer>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

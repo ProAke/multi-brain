@@ -1,0 +1,25 @@
+[Unit]
+Description=Diamond Brain (สมองเพชร) — multi-brain knowledge service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=diamondbrain
+Group=diamondbrain
+WorkingDirectory=/opt/diamond-brain
+Environment=HOST=127.0.0.1
+Environment=PORT=3970
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node bin/serve.mjs
+Restart=always
+RestartSec=3
+# hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/diamond-brain/data
+
+[Install]
+WantedBy=multi-user.target

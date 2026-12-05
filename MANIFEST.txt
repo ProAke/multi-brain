@@ -1,0 +1,42 @@
+BACKUP MANIFEST — Diamond Brain / Multi-Brain
+=============================================
+สร้าง: 2026-11-27 (Asia/Bangkok)
+ชื่อโปรเจกต์: สมองเพชร — แมคกายเวอร์ ยอดAi (Diamond Brain) · Multi-Brain platform
+เป้าหมาย deploy: https://mb.uarea.in (ยังไม่ deploy — รอเซิร์ฟเวอร์ + Cloudflare, ดู docs/DEPLOY.md)
+ที่อยู่ backup นี้: Google Drive / AI / arena / multi-braind /
+
+เนื้อหาใน tarball (diamond-brain-backup-2026-11-27.tar.gz, SHA-256: 28991cddc4a5fac634dce146096a0219b62a251310f5baad485be6ae360ee39a)
+-----------------------------------------------------------------------------------------------
+diamond-brain/                 โปรเจกต์หลัก (zero-dependency Node ≥18)
+  bin/serve.mjs                entry point (PORT=3970, HOST=127.0.0.1 ใน production)
+  core/                        Brain Core: frontmatter / vault (BM25+hierarchy) / mcp (JSON-RPC 2.0,
+                               8 tools) / multibrain (auto-discovery) / render / server (REST+MCP+SSE)
+  brains/diamond/              Domain Pack "สมองเพชร" — คอนเทนต์ต้นฉบับ 16 โน้ต / 6 กลีบสมอง
+  public/                      index.html + assets/app.js (สมอง 3D canvas, vanilla JS)
+  scripts/sync.mjs             rebuild ดัชนีรายวัน (+ --live: ping public MCP ของ BC Ai Account,
+                               client-only, แนบ attribution เสมอ — ไม่สำเนาคลังเขา)
+  scripts/test.mjs             gate suite G1–G9 (frontmatter/wikilinks/secret scan/retrieval/MCP)
+  deploy/                      Caddyfile (mb.uarea.in) + diamond-brain.service (systemd)
+  docs/DEPLOY.md               วิธี deploy: Cloudflare proxy (ซ่อน origin IP), Caddy, systemd, cron
+  README.md                    ภาพรวม + วิธีรัน + วิธีเพิ่มสมองใหม่
+brain-core/BRAIN-CORE-BLUEPRINT.md   พิมพ์เขียวสถาปัตยกรรม Brain Core (ที่โปรเจกต์นี้ implement)
+
+สถานะ ณ backup นี้
+--------------------
+- Gates G1–G9: ผ่านทั้งหมด (node scripts/test.mjs)
+- ทดสอบจริง: /api/health, /api/stats (16 notes, 67 synapses), /api/search,
+  /api/quick-answer, MCP initialize/tools/list/tools/call (quick_answer, ask_brain live:true)
+- ask_brain live:true เรียก https://brain.bcsmethai.com/mcp แบบ real-time (client-only, พร้อมเครดิต)
+- เนื้อหาคลังโน้ต: ต้นฉบับ 100% ของสมองเพชร — ไม่ได้คัดลอกคลังความรู้ของ BC Ai Account
+
+กติกาสิทธิ์เนื้อหา (สำคัญ)
+--------------------------
+แนวคิด/สถาปัตยกรรม = ใช้ได้ (ต่อยอดจาก BC Ai Account โดยเครดิต)
+เนื้อหาโน้ตของ brain.bcsmethai.com = ห้ามสำเนา — เรียกผ่าน MCP client สดพร้อมเครดิตแทนเท่านั้น
+
+วิธี restore
+------------
+tar -xzf diamond-brain-backup-2026-11-27.tar.gz
+cd diamond-brain
+node scripts/test.mjs   # ต้องผ่านทุก gate
+node bin/serve.mjs      # http://0.0.0.0:3970 (dev) — production ดู docs/DEPLOY.md

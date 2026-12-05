@@ -1,0 +1,21 @@
+# deploy/Caddyfile — mb.uarea.in (TLS terminated at Cloudflare + origin)
+# Origin server: bind the Node service to 127.0.0.1 ONLY — never expose 3970 publicly.
+mb.uarea.in {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3970 {
+		health_uri /api/health
+		health_interval 30s
+	}
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+	}
+	log {
+		output file /var/log/caddy/mb.uarea.in.log {
+			rotate_size 10MiB
+			rotate_keep 5
+		}
+	}
+}

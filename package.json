@@ -1,0 +1,16 @@
+{
+  "name": "diamond-brain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "สมองเพชร — แมคกายเวอร์ ยอดAi · Multi-Brain knowledge platform under mb.uarea.in (Brain Core blueprint)",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node bin/serve.mjs",
+    "sync": "node scripts/sync.mjs",
+    "sync:live": "node scripts/sync.mjs --live",
+    "test": "node scripts/test.mjs",
+    "health": "curl -fsS http://127.0.0.1:3970/api/health"
+  },
+  "license": "UNLICENSED"
+}

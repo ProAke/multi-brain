@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ศูนย์คลังสมอง mb.uarea.in — ศูนย์รวมคลังความรู้อัจฉริยะ (Brain Library Hub): ค้นหาทุกสมองในที่เดียว เชื่อมต่อผ่าน MCP เหมาะสำหรับทีมและร้านค้า SME · แนวคิดสถาปัตยกรรมต่อยอดจาก BC Ai Account">
+<meta name="theme-color" content="#050a12">
+<title>ศูนย์คลังสมอง — mb.uarea.in · Brain Library Hub</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2288%22>📚</text></svg>">
+<style>
+:root{
+  --bg:#050a12; --panel:#0a1524; --panel2:#0d1d30; --line:#18304a; --line2:#24506e;
+  --text:#dbe7f3; --dim:#8aa7bd; --cyan:#7dd3fc; --cyan2:#38bdf8; --gold:#ffd97a; --green:#34d399; --rose:#fb7185; --violet:#a78bfa;
+}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(1100px 700px at 80% -10%, #102b43 0%, transparent 55%),radial-gradient(800px 600px at -10% 45%, #191233 0%, transparent 50%), var(--bg);
+  color:var(--text); font-family:'Sarabun','Noto Sans Thai',system-ui,-apple-system,sans-serif; line-height:1.7; min-height:100vh}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(5,10,18,.72);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:#eaf6ff;letter-spacing:.3px}
+.logo .gem{font-size:22px;filter:drop-shadow(0 0 12px rgba(255,217,122,.5))}
+.nav-links{margin-left:auto;display:flex;gap:16px;font-size:14px;align-items:center;flex-wrap:wrap}
+.nav-links a{color:var(--dim)}.nav-links a:hover{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:inherit;font-weight:800;border-radius:12px;padding:11px 18px;font-size:14px;background:linear-gradient(135deg,#ffe9a8,#ffd97a 40%,#e8b73c);color:#231500;transition:transform .15s, box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 32px rgba(255,217,122,.35)}
+.btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--line2)}
+/* hero */
+.hero{padding:54px 0 20px;text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:2px;color:#0c1a08;background:linear-gradient(135deg,#c8f7d4,#34d399);border-radius:999px;padding:6px 16px;margin-bottom:18px;font-weight:800}
+.dot{width:7px;height:7px;border-radius:50%;background:#04160c;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1.big{font-size:clamp(36px,5.6vw,58px);line-height:1.15;color:#f2fafc;font-weight:900;letter-spacing:-.5px}
+.grad{background:linear-gradient(120deg,#fff6d8 0%,#ffd97a 35%,#7dd3fc 70%,#a78bfa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:16px auto 0;font-size:17px;color:#b9d2e2;max-width:760px}
+.sub b{color:#ffe9a8}
+/* search */
+.searchbar{display:flex;gap:10px;margin:26px auto 0;max-width:720px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 12px 44px rgba(0,0,0,.4)}
+.searchbar input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-size:17px;padding:8px 10px;font-family:inherit;min-width:0}
+.searchbar input::placeholder{color:#4e6a80}
+.searchbar button{border:none;cursor:pointer;font-family:inherit;font-weight:800;border-radius:12px;padding:0 20px;font-size:15px;background:linear-gradient(135deg,#8fd6ff,#38bdf8);color:#04121f}
+.results{max-width:720px;margin:10px auto 0;text-align:left;display:none}
+.results.show{display:block}
+.hit{display:block;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;margin:8px 0;transition:border-color .15s}
+.hit:hover{border-color:var(--cyan2)}
+.hit b{color:#eaf6ff;font-size:15px}
+.hit span{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+.hit em{display:block;font-style:normal;font-size:13px;color:#a9c8de;margin-top:6px;border-left:2px solid var(--line2);padding-left:10px}
+.hits-note{font-size:11px;color:#5b7a90;margin-top:6px;text-align:center}
+/* stats strip */
+.strip{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin-top:28px}
+.strip .stat{text-align:center}
+.strip b{display:block;font-size:26px;color:#ffe9a8}
+.strip span{font-size:12px;color:var(--dim);letter-spacing:.5px}
+/* sections */
+section{padding:30px 0}
+.sec-title{font-size:24px;color:#eaf6ff;font-weight:800;display:flex;align-items:center;gap:12px}
+.sec-title .n{font-size:12px;color:var(--gold);border:1px solid #3a2f12;border-radius:8px;padding:3px 8px}
+.sec-sub{font-size:13px;color:var(--dim);margin-top:4px}
+/* registry grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.card{position:relative;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .18s,border-color .18s,box-shadow .18s;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--ac,#7dd3fc);opacity:.85}
+.badge{position:absolute;top:14px;right:14px;font-size:10px;letter-spacing:1.5px;border-radius:999px;padding:3px 10px;font-weight:800}
+.badge.live{color:#04160c;background:#34d399;box-shadow:0 0 14px rgba(52,211,153,.5)}
+.badge.ext{color:#0d1024;background:#c4b5fd}
+.badge.soon{color:#3a2c07;background:#ffd97a;opacity:.85}
+.card h3{font-size:20px;color:#f2fafc;margin-top:8px}
+.card p{font-size:13.5px;color:#a9c8de;flex:1}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--dim)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:#0a1a28}
+.card a.go{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:#04121f;background:var(--ac,#7dd3fc);border-radius:10px;padding:9px 14px;width:max-content;margin-top:6px}
+.card a.go.outline{background:transparent;color:var(--ac,#c4b5fd);border:1px solid var(--line2)}
+/* mcp */
+.mcp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:980px){.mcp{grid-template-columns:1fr}}
+.pane{background:#081422;border:1px solid var(--line);border-radius:16px;padding:18px}
+.pane h4{font-size:14px;color:#ffe9a8;letter-spacing:1px;margin-bottom:10px}
+pre{background:#050d17;border:1px solid #10243a;border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;color:#bfe9ff;line-height:1.6}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tool{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:6px 4px;border-bottom:1px dashed #12263a}
+.tool:last-child{border-bottom:none}
+.tool b{color:#8fd6ff;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.tool span{color:var(--dim);text-align:right}
+/* lobes */
+.lobes{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}
+@media(max-width:1100px){.lobes{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.lobes{grid-template-columns:repeat(2,1fr)}}
+.lobe{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 10px;text-align:center;transition:border-color .15s}
+.lobe:hover{border-color:var(--ac)}
+.lobe i{display:block;width:38px;height:38px;border-radius:10px;margin:0 auto 8px;background:var(--ac);opacity:.18;position:relative}
+.lobe i::after{content:"";position:absolute;inset:10px;border-radius:6px;background:var(--ac)}
+.lobe b{display:block;font-size:12.5px;color:#eaf6ff}
+.lobe span{font-size:10.5px;color:var(--dim)}
+/* credit */
+.credit{margin-top:34px;border:1px solid #241f3a;background:#0e0b1d;border-radius:16px;padding:16px 18px;font-size:12.5px;color:#a99fd0}
+.credit b{color:#cfc4ff}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 34px;font-size:12px;color:#5b7a90;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<nav><div class="nav-in">
+  <a class="logo" href="/hub"><span class="gem">📚</span> ศูนย์คลังสมอง <span style="color:#5b82a0;font-weight:600;font-size:12px">mb.uarea.in</span></a>
+  <div class="nav-links">
+    <a href="/">🧠 สมองเพชร</a>
+    <a href="/n">โน้ตทั้งหมด</a>
+    <a href="#registry">ทะเบียนสมอง</a>
+    <a href="#mcp">เชื่อมต่อ MCP</a>
+    <a class="btn" href="https://brain.bcsmethai.com" target="_blank" rel="noopener">ต้นแบบ: BC Ai Account ↗</a>
+  </div>
+</div></nav>
+
+<header class="hero wrap">
+  <div class="kicker"><span class="dot"></span> LIBRARY HUB · LIVE</div>
+  <h1 class="big">ศูนย์<span class="grad">คลังสมอง</span><br>ที่เดียว ทุกสมอง</h1>
+  <p class="sub">ศูนย์รวม <b>คลังความรู้อัจฉริยะ</b> ของ mb.uarea.in — ค้นหาข้ามสมอง เชื่อมต่อผ่าน MCP และเข้าถึงคลังความรู้ทุกโหนด จากจุดเดียว<br>สถาปัตยกรรมต่อยอดแนวคิดจาก <b>BC Ai Account (ลุงจืด · brain.bcsmethai.com)</b> — เนื้อหาคลังสมองเพชรเป็นต้นฉบับทั้งหมด</p>
+
+  <form class="searchbar" id="hubSearch" autocomplete="off">
+    <input id="q" type="text" placeholder="ค้นหาข้ามคลังสมอง… เช่น “prompt”, “PDPA”, “prompt injection”" aria-label="ค้นหาในคลังสมอง">
+    <button type="submit">ค้นหา</button>
+  </form>
+  <div class="results" id="results" role="status"></div>
+
+  <div class="strip" id="strip">
+    <div class="stat"><b>–</b><span>สมองในทะเบียน</span></div>
+    <div class="stat"><b>–</b><span>โน้ตความรู้</span></div>
+    <div class="stat"><b>–</b><span>จุดเชื่อม (synapses)</span></div>
+    <div class="stat"><b>8</b><span>MCP tools</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="registry">
+    <h2 class="sec-title"><span class="n">01</span> ทะเบียนสมอง (Brain Registry)</h2>
+    <p class="sec-sub">สมองแต่ละตัวคือคลังความรู้เฉพาะทางที่เสิร์ฟผ่าน Brain Core เดียวกัน — วาง <code>brains/&lt;id&gt;/</code> ใหม่ ก็ออนไลน์ทันที</p>
+    <div class="grid" id="grid"><!-- filled by JS from /api/brains --></div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="n">02</span> กลีบสมองเพชร — ทางลัดเข้าโหนด</h2>
+    <p class="sec-sub">16 โน้ตต้นฉบับ จัดเป็น 6 กลีบ (lobes) — คลิกเพื่อเปิดรายการโน้ตทั้งหมด</p>
+    <div class="lobes" id="lobes"></div>
+  </section>
+
+  <section id="mcp">
+    <h2 class="sec-title"><span class="n">03</span> เชื่อมต่อคลังสมองผ่าน MCP</h2>
+    <p class="sec-sub">ให้ AI ของคุณอ่าน/ค้นคลังสมองได้โดยตรง — JSON-RPC 2.0 over HTTP, ไม่ต้องใช้ key (rate limit 180 ครั้ง/นาที/IP)</p>
+    <div class="mcp">
+      <div class="pane">
+        <h4>🔌 ENDPOINT &amp; ตัวอย่างเรียก</h4>
+        <pre><code>POST https://mb.uarea.in/mcp
+Content-Type: application/json
+
+{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": { "name": "quick_answer",
+              "arguments": { "question": "เขียน prompt ให้ AI เข้าใจเร็วทำอย่างไร" } } }</code></pre>
+        <p style="font-size:12px;color:#8aa7bd;margin-top:10px">เพิ่ม <code>"live": true</code> ใน <code>ask_brain</code> เพื่อถามคลังสมอง BC Ai Account แบบสด (คำตอบแนบเครดิตต้นทางเสมอ)</p>
+      </div>
+      <div class="pane">
+        <h4>🧰 MCP TOOLS (8)</h4>
+        <div id="tools"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="credit">
+    <b>กติกาสิทธิ์เนื้อหา:</b> สถาปัตยกรรม (Brain Core, 3D graph, MCP surface) ต่อยอดแนวคิดจาก <a href="https://brain.bcsmethai.com" target="_blank" rel="noopener">BC Ai Account — brain.bcsmethai.com</a> โดยให้เครดิตเสมอ · คลังความรู้ของสมองเพชร (16 โน้ต) เป็นเนื้อหา <b>ต้นฉบับทั้งหมด</b> — ไม่มีการคัดลอกคลังความรู้ของ BC Ai Account มาเก็บในระบบนี้ การเข้าถึงคลัง BC ทำผ่าน MCP แบบ real-time เท่านั้น · <b>การนำไปติดตั้งในเครื่องของคุณ:</b> วางโฟลเดอร์ <code>brains/&lt;ชื่อ-สมอง&gt;/</code> ตามแบบ <code>brains/diamond/</code> แล้ว <code>node bin/serve.mjs</code>
+  </div>
+
+</main>
+
+<footer class="wrap">
+  <div>📚 <b style="color:#cfe8f8">ศูนย์คลังสมอง</b> · mb.uarea.in — สมองเพชร: ใช้ AI เก่ง เร็ว ปลอดภัย · สำหรับคนไทยและร้านค้า SME</div>
+  <div>© 2026 สมองเพชร · สถาปัตยกรรมอ้างอิง BC Ai Account</div>
+</footer>
+
+<script>
+const $ = (s, r=document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- live stats + registry (จาก /api/brains)
+const LOBES = [
+  { f:'macgyver', label:'ฝีมือแมคกายเวอร์', sub:'สูตรงานจริง SME', color:'#fbbf24', n:4 },
+  { f:'yotai',    label:'ยอดเอไอ',          sub:'เทคนิค AI แก่นๆ', color:'#38bdf8', n:4 },
+  { f:'shield',   label:'เกราะเพชร',        sub:'AI ปลอดภัย+PDPA', color:'#fb7185', n:3 },
+  { f:'auto',     label:'สมองอัตโนมัติ',    sub:'เวิร์กโฟลว์/เอเจนต์', color:'#34d399', n:2 },
+  { f:'dev',      label:'ห้องเครื่อง',      sub:'สถาปัตยกรรม/MCP', color:'#a78bfa', n:2 },
+  { f:'root',     label:'แกนกลาง',          sub:'แผนที่สมอง', color:'#ffffff', n:1 },
+];
+$('#lobes').innerHTML = LOBES.map(l => `
+  <a class="lobe" style="--ac:${l.color}" href="/n"><i></i><b>${esc(l.label)}</b><span>${esc(l.sub)} · ${l.n} โน้ต</span></a>`).join('');
+
+const TOOLS = [
+  ['quick_answer','ถาม-ตอบจากคลัง (BM25)'],
+  ['ask_brain','ถามสมอง (+live=BC MCP สด)'],
+  ['search_notes','ค้นโน้ต คืน slug/คะแนน'],
+  ['get_note','อ่านโน้ตเต็ม ตาม slug'],
+  ['whats_new','โน้ตอัปเดตล่าสุด'],
+  ['list_brains','รายชื่อสมองทั้งหมด'],
+  ['stats','สถิติคลัง (โน้ต/synapses)'],
+  ['traverse','เดินกราฟ 1–2 ชั้น'],
+];
+$('#tools').innerHTML = TOOLS.map(([n,d]) => `<div class="tool"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('');
+
+async function loadRegistry(){
+  try{
+    const brains = await (await fetch('/api/brains')).json();
+    const notes = brains.reduce((a,b)=>a+(b.notes||0),0);
+    const edges = brains.reduce((a,b)=>a+(b.edges||0),0);
+    $('#strip').innerHTML = `
+      <div class="stat"><b>${brains.length + 1 /* + BC external */}</b><span>สมองในทะเบียน</span></div>
+      <div class="stat"><b>${notes}</b><span>โน้ตความรู้</span></div>
+      <div class="stat"><b>${edges}</b><span>จุดเชื่อม (synapses)</span></div>
+      <div class="stat"><b>8</b><span>MCP tools</span></div>`;
+    $('#grid').innerHTML = brains.map(b => `
+      <article class="card" style="--ac:${esc(b.accent)}">
+        <span class="badge live">LIVE</span>
+        <h3>💎 ${esc(b.name)}</h3>
+        <p>${esc(b.description)}</p>
+        <div class="meta"><span class="pill">${b.notes} โน้ต</span><span class="pill">${b.edges} synapses</span><span class="pill">${Object.keys(b.lobes||{}).length} กลีบ</span></div>
+        <a class="go" href="/">เข้าสมอง${esc(b.name)} →</a>
+      </article>`).join('') + `
+      <article class="card" style="--ac:#c4b5fd">
+        <span class="badge ext">ต้นแบบ · ภายนอก</span>
+        <h3>🧠 BC Ai Account</h3>
+        <p>สมองต้นแบบสถาปัตยกรรม Brain Core — คลังความรู้ BC ของลุงจืด เรียกถามแบบ real-time จากแอปนี้ได้ทันที (ask_brain <code>"live": true</code>) คำตอบแนบเครดิตต้นทางเสมอ</p>
+        <div class="meta"><span class="pill">MCP สาธารณะ</span><span class="pill">client-only</span></div>
+        <a class="go outline" href="https://brain.bcsmethai.com" target="_blank" rel="noopener">เปิด brain.bcsmethai.com ↗</a>
+      </article>
+      <article class="card" style="--ac:#ffd97a">
+        <span class="badge soon">เร็วๆ นี้</span>
+        <h3>➕ เปิดสมองของคุณ</h3>
+        <p>อยากมีคลังสมองเฉพาะทางของทีม/ร้านคุณ? วางโฟลเดอร์ <code>brains/&lt;ชื่อ&gt;/</code> (config + vault + โน้ต .md) แล้วรัน <code>node bin/serve.mjs</code> — สมองใหม่จะขึ้นทะเบียนที่นี่อัตโนมัติ</p>
+        <div class="meta"><span class="pill">zero-dependency</span><span class="pill">self-host</span></div>
+        <a class="go outline" style="color:#ffd97a" href="/n">ดูแบบอย่างโน้ต 16 โน้ต →</a>
+      </article>`;
+  }catch(e){
+    $('#grid').innerHTML = '<p style="color:#fb7185">โหลดทะเบียนสมองไม่สำเร็จ — ลองรีเฟรชอีกครั้ง</p>';
+  }
+}
+loadRegistry();
+
+// ---------- cross-brain search (diamond API ตอนนี้ — เคียวรีเดียวกันค้นทุกสมองที่ต่อทะเบียน)
+const form = $('#hubSearch'), box = $('#results');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const q = $('#q').value.trim();
+  if (!q) return;
+  box.classList.add('show');
+  box.innerHTML = '<div class="hits-note">กำลังค้น…</div>';
+  try{
+    const r = await (await fetch('/api/search?q=' + encodeURIComponent(q) + '&limit=6')).json();
+    const hits = r.hits || [];
+    box.innerHTML = (hits.length
+      ? hits.map(h => `<a class="hit" href="/n/${encodeURIComponent(h.slug)}"><b>${esc(h.title)}</b><span>/${esc(h.slug)} · score ${Number(h.score).toFixed(2)}</span>${h.snippet ? `<em>${esc(h.snippet)}</em>` : ''}</a>`).join('')
+      : '<div class="hits-note">ไม่พบผลลัพธ์ — ลองคำค้นอื่น เช่น "prompt", "PDPA", "AI ปลอดภัย"</div>')
+      + '<div class="hits-note">ค้นหาใน: สมองเพชร · ต้องการคำตอบจากสมอง BC โดยตรง ใช้ MCP ask_brain live:true</div>';
+  }catch{
+    box.innerHTML = '<div class="hits-note" style="color:#fb7185">ค้นหาไม่สำเร็จ</div>';
+  }
+});
+</script>
+</body>
+</html>
