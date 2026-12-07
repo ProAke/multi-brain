@@ -1,0 +1,30 @@
+// brains/wissy/brain.config.mjs — Domain Pack: สมองพี่วิชชี่ (Wissy Brain)
+export default {
+  id: 'wissy',
+  name: 'สมองพี่วิชชี่',
+  title: 'สมองพี่วิชชี่ — หัวหน้าบริหารและหลังบ้าน Ai',
+  description: 'คลังความรู้บริหารทีม Ai ของคุณวรพจน์: นโยบาย งบประมาณ ต้นทุน บัญชี งานลูกค้า และหลังบ้าน Ai เชื่อมข้ามกันแบบจุดต่อจุด',
+  accent: '#f0abfc',
+  credit: 'Brain Core architecture inspired by BC Ai Account (bcsmethai.com) — เนื้อหาคลังนี้เขียนใหม่โดยทีมพี่วิชชี่',
+  audienceLabels: { user: 'ทีมบริหาร', dev: 'ทีมเทคนิค' },
+  lobes: {
+    root: { label: 'แกนสมองพี่วิชชี่', color: '#ffffff', audience: 'both' },
+    govern: { label: 'นโยบายและการบริหาร', color: '#f0abfc', audience: 'user' },
+    finance: { label: 'การเงินและบัญชี', color: '#86efac', audience: 'user' },
+    ops: { label: 'หลังบ้าน Ai และระบบ', color: '#7dd3fc', audience: 'both' },
+    team: { label: 'ทีม Ai และบทบาท', color: '#c4b5fd', audience: 'user' },
+    client: { label: 'งานลูกค้า', color: '#fda4af', audience: 'user' },
+    shield: { label: 'กฎเหล็กและความจริง', color: '#fb7185', audience: 'user' },
+    dev: { label: 'ห้องเครื่องสมอง', color: '#a78bfa', audience: 'dev' },
+  },
+  relations: {
+    governs: 'บริหาร', implements: 'ดำเนินการ', delegates_to: 'มอบหมายไปยัง',
+    reports_to: 'รายงานไปยัง', escalates_to: 'เสนอขึ้นไปยัง', approves: 'อนุมัติ',
+    tracks: 'ติดตาม', coordinates: 'ประสานกับ', secures: 'ป้องกัน',
+    automates: 'ทำให้เป็นอัตโนมัติ', verifies: 'ตรวจสอบ', uses: 'ใช้ร่วมกับ',
+    part_of: 'เป็นส่วนหนึ่งของ', follows: 'อ่านต่อ', relates_to: 'เกี่ยวข้องกับ',
+    informs: 'แจ้งให้ทราบ', budgets: 'จัดงบให้', reviews: 'พิจารณา',
+    protects: 'คุ้มครอง', depends_on: 'ขึ้นกับ', documents: 'บันทึกไว้ใน',
+    syncs_with: 'ซิงก์กับ',
+  },
+};
